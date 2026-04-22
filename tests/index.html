@@ -1,11 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-	<title>403 Forbidden</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo $title; ?></title>
 </head>
 <body>
+    <h1>Login</h1>
 
-<p>Directory access is forbidden.</p>
+    <?php echo form_open('login/auth'); ?>
+
+<label for="email">Email :</label>
+<input type="email" name="email" id="email" required><br>
+
+<label for="password">Password :</label>
+<input type="password" name="password" id="password" required><br>
+    <input type="submit" value="Login">
+
+    <?php echo form_close(); ?>
 
 </body>
 </html>

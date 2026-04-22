@@ -30,7 +30,7 @@ if(uri_string()!=""){
   <link href="<?= base_url()?>NiceAdmin/assets/vendor/quill/quill.snow.css" rel="stylesheet">
   <link href="<?= base_url()?>NiceAdmin/assets/vendor/quill/quill.bubble.css" rel="stylesheet">
   <link href="<?= base_url()?>NiceAdmin/assets/vendor/remixicon/remixicon.css" rel="stylesheet">
-  <link href="<?= base_url()?>NiceAdmin/<?= base_url()?>NiceAdmin/assets/vendor/simple-datatables/style.css" rel="stylesheet">
+  <link href="<?= base_url()?>NiceAdmin/assets/vendor/simple-datatables/style.css" rel="stylesheet">
 
   <!-- Template Main CSS File -->
   <link href="<?= base_url()?>NiceAdmin/assets/css/style.css" rel="stylesheet">
@@ -57,13 +57,9 @@ if(uri_string()!=""){
       <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item">Home</li>
-            <?php
-	        if($hlm!="Home"){
-	        ?>
-	        <li class="breadcrumb-item"><?php echo $hlm?></li> 
-	        <?php
-	        }
-            ?> 
+            <?php if($hlm != "Home") : ?>
+              <li class="breadcrumb-item"><?php echo $hlm ?></li> 
+            <?php endif; ?> 
         </ol>
       </nav>
     </div><!-- End Page Title -->
