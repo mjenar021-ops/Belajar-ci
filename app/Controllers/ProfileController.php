@@ -12,8 +12,8 @@ class ProfileController extends BaseController
             'username'   => session()->get('username'),
             'role'       => session()->get('role'),
             'email'      => session()->get('email'),
-            'login_time' => session()->get('login_time'),
-            'isLoggedIn' => session()->get('isLoggedIn'),
+            'login_time' => date('Y-m-d H:i:s', session()->get('login_time')),
+            'isLoggedIn' => (bool) session()->get('logged_in'),
         ];
 
        return view('v_profile', $data);
