@@ -50,11 +50,10 @@ class Filters extends BaseFilters
      *
      * @var array{before: list<string>, after: list<string>}
      */
-    
-       public array $required = [
+    public array $required = [
         'before' => [
-          // 'forcehttps', // dimatikan untuk localhost
-         'pagecache',  // Web Page Caching
+            'forcehttps', // Force Global Secure Requests
+            'pagecache',  // Web Page Caching
         ],
         'after' => [
             'pagecache',   // Web Page Caching

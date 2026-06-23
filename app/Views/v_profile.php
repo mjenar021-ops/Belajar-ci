@@ -1,49 +1,73 @@
-<?php $this->extend('layout') ?>
+<?= $this->extend('layout') ?>
 
-<?php $this->section('content') ?>
+<?= $this->section('content') ?>
 
-<div class="card border-0 bg-light p-4">
-    <h6 class="fw-bold text-primary mb-4">
-        <i class="bi bi-info-circle me-2"></i>Profile Information
-    </h6>
+<div class="row justify-content-center">
 
-    <table class="table table-borderless mb-0" style="max-width:550px;">
-        <tbody>
-            <tr>
-                <td class="fw-semibold text-primary" style="width:130px;">Username</td>
-                <td>
-                    <?= esc($username) ?>
-                    <span class="badge bg-warning text-dark ms-1"><?= esc($role) ?></span>
-                </td>
-            </tr>
-            <tr>
-                <td class="fw-semibold text-primary">Email</td>
-                <td>
-                    <a href="mailto:<?= esc($email) ?>" class="text-decoration-none text-success">
-                        <?= esc($email) ?>
-                    </a>
-                </td>
-            </tr>
-            <tr>
-                <td class="fw-semibold text-primary">Login Time</td>
-                <td><?= esc($login_time) ?></td>
-            </tr>
-            <tr>
-                <td class="fw-semibold text-primary">Status</td>
-                <td>
-                    <?php if ($isLoggedIn): ?>
-                        <span class="badge bg-success">
-                            <i class="bi bi-check-circle-fill me-1"></i>Sudah Login
-                        </span>
-                    <?php else: ?>
-                        <span class="badge bg-danger">
-                            <i class="bi bi-x-circle-fill me-1"></i>Belum Login
-                        </span>
-                    <?php endif; ?>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+    <!-- FOTO PROFIL -->
+    <div class="col-lg-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center p-4">
+
+                <img src="<?= base_url('NiceAdmin/assets/img/profile-img.jpg') ?>"
+                     alt="Profile"
+                     class="rounded-circle mb-3"
+                     width="140">
+
+                <h4 class="mb-2">
+                    <?= session()->get('username') ?>
+                </h4>
+
+                <span class="badge bg-primary">
+                    <?= ucfirst(session()->get('role')) ?>
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- INFORMASI PROFIL -->
+    <div class="col-lg-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header">
+                <h5 class="mb-0">
+                    Informasi Profil
+                </h5>
+            </div>
+
+            <div class="card-body p-4">
+
+                <table class="table table-borderless">
+
+                    <tr>
+                        <th width="180">Username</th>
+                        <td><?= session()->get('username') ?></td>
+                    </tr>
+
+                    <tr>
+                        <th>Email</th>
+                        <td><?= session()->get('email') ?></td>
+                    </tr>
+
+                    <tr>
+                        <th>Role</th>
+                        <td><?= ucfirst(session()->get('role')) ?></td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
 
-<?php $this->endSection() ?>
+<?= $this->endSection() ?>
